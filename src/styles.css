@@ -1,0 +1,110 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    @apply min-h-full;
+  }
+
+  body {
+    @apply m-0 text-black antialiased;
+    font-family: 'Space Grotesk', sans-serif;
+    background-color: #ffffff;
+  }
+
+  ::selection {
+    background: rgba(0, 0, 0, 0.15);
+    color: #000000;
+  }
+
+  ::-webkit-scrollbar {
+    width: 4px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #ffffff;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 2px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 0, 0, 0.35);
+  }
+}
+
+@layer components {
+  /* ===== 浅色卡片 ===== */
+  .film-card {
+    position: relative;
+    border-radius: 1.5rem;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    transition: border-color 0.4s ease, background 0.4s ease;
+  }
+
+  .film-card:hover {
+    border-color: rgba(0, 0, 0, 0.15);
+    background: rgba(255, 255, 255, 1);
+  }
+
+  /* ===== 标签（追踪大写） ===== */
+  .film-label {
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: rgba(0, 0, 0, 0.45);
+  }
+
+  /* ===== 强调色 ===== */
+  .film-accent {
+    color: #000000;
+  }
+
+  .film-accent-glow {
+    color: #000000;
+  }
+
+  /* ===== 时间标签 ===== */
+  .film-date {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 10px;
+    border-radius: 9999px;
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    color: rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ===== 区块竖线 ===== */
+  .film-line {
+    width: 1px;
+    height: 100%;
+    min-height: 20px;
+    background: linear-gradient(
+      180deg,
+      rgba(0, 0, 0, 0.4) 0%,
+      rgba(0, 0, 0, 0.08) 100%
+    );
+    border-radius: 1px;
+    flex-shrink: 0;
+  }
+
+  /* ===== 网格 ===== */
+  .film-grid {
+    @apply grid gap-3 md:gap-4 lg:gap-5;
+    grid-auto-rows: minmax(100px, auto);
+  }
+
+}
